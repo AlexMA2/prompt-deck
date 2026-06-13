@@ -27,7 +27,7 @@ To install and run this extension locally:
 2. Open Google Chrome and navigate to `chrome://extensions`.
 3. In the top-right corner of the Extensions page, turn on the **Developer mode** toggle.
 4. In the top-left corner, click **Load unpacked**.
-5. Select the `llm_skills` root directory where `manifest.json` is located.
+5. Select the `prompt-deck` root directory where `manifest.json` is located.
 6. The **PromptDeck: LLM Context Copier** extension will appear in your list. Pin it to your Chrome toolbar for easy access!
 
 ---
