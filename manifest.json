@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "PromptDeck: LLM Context Copier",
+  "version": "1.0.0",
+  "description": "Quickly copy local or Google Drive text file contents to your clipboard as context for LLM prompts.",
+  "permissions": [
+    "storage",
+    "identity",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PromptDeck Popup",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptDeck Settings</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body class="options-body">
+
+  <div class="options-container">
+    
+    <!-- Title Bar -->
+    <div class="options-title-bar">
+      <svg viewBox="0 0 24 24" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="url(#optionsGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="optionsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6366f1" />
+            <stop offset="100%" stop-color="#a855f7" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <h1>PromptDeck Settings</h1>
+    </div>
+
+    <!-- Local Folder Config Section -->
+    <div class="option-group" style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;">
+      <label class="option-label">Local Folder Configuration</label>
+      <p style="font-size: 0.8rem; margin-bottom: 0.75rem; color: var(--text-secondary);">
+        Select a folder on your computer containing <code>.txt</code> prompt context files. Chrome security requires selecting and granting permission inside a browser tab like this one.
+      </p>
+      <div class="flex-row">
+        <button id="local-select-btn" class="primary-btn">
+          Select Local Folder
+        </button>
+        <button id="local-disconnect-btn" class="secondary-btn" style="display: none;">
+          Disconnect Folder
+        </button>
+      </div>
+      <div class="flex-row mt-2" style="font-size: 0.8rem; color: var(--text-secondary);">
+        <span id="local-status-dot" class="status-indicator"></span>
+        <span id="local-status-text">No folder selected.</span>
+      </div>
+      <div id="local-grant-container" class="flex-row mt-2" style="display: none;">
+        <button id="local-grant-btn" class="secondary-btn" style="border-color: var(--border-focus); color: #818cf8;">
+          Grant Access / Reconnect
+        </button>
+      </div>
+    </div>
+
+    <!-- Google Drive Config Section -->
+    <div class="option-group">
+      <label class="option-label" for="client-id-input">Google OAuth Client ID</label>
+      <div class="option-input-wrapper">
+        <input type="password" id="client-id-input" class="option-input" placeholder="Paste your Google OAuth Client ID here...">
+        <button id="save-btn" class="primary-btn" style="padding: 0.75rem 1.25rem;">
+          Save
+        </button>
+      </div>
+      <div class="flex-row mt-2" style="font-size: 0.8rem; color: var(--text-secondary);">
+        <span id="status-dot" class="status-indicator"></span>
+        <span id="status-text">Client ID is not configured.</span>
+      </div>
+    </div>
+
+    <!-- Redirect URL Display -->
+    <div class="option-group mt-4">
+      <label class="option-label" for="redirect-url-input">OAuth Redirect URI</label>
+      <p style="font-size: 0.8rem; margin-bottom: 0.4rem;">Copy this URI and paste it in Google Cloud Console under "Authorized redirect URIs".</p>
+      <div class="option-input-wrapper">
+        <input type="text" id="redirect-url-input" class="option-input" readonly value="Loading redirect URL...">
+        <button id="copy-redirect-btn" class="secondary-btn" title="Copy Redirect URI">
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Google Setup Guide -->
+    <div class="instructions-box mt-4">
+      <h3>Google Cloud OAuth Setup Guide</h3>
+      <ol>
+        <li>Go to the <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a>.</li>
+        <li>Create a new project (or choose an existing one).</li>
+        <li>Open the navigation menu and go to <strong>APIs & Services</strong> &gt; <strong>OAuth consent screen</strong>.
+          <ul>
+            <li>Select <strong>User Type: External</strong> (or Internal if you are in a workspace organization).</li>
+            <li>Fill in the mandatory App Name and Developer Email.</li>
+            <li>In Scopes, search for and add: <code class="code-badge">.../auth/drive.readonly</code>.</li>
+            <li>Add your email in the <strong>Test users</strong> section (required while in testing mode).</li>
+          </ul>
+        </li>
+        <li>Go to <strong>APIs & Services</strong> &gt; <strong>Credentials</strong>:
+          <ul>
+            <li>Click <strong>+ Create Credentials</strong> &gt; <strong>OAuth client ID</strong>.</li>
+            <li>Select <strong>Application type: Web application</strong>.</li>
+            <li>Give it a name (e.g. <code class="code-badge">PromptDeck Extension</code>).</li>
+            <li>Under <strong>Authorized redirect URIs</strong>, click <strong>ADD URI</strong> and paste the <strong>OAuth Redirect URI</strong> copied above.</li>
+            <li>Click <strong>Create</strong>.</li>
+          </ul>
+        </li>
+        <li>Copy the generated <strong>Client ID</strong>, paste it into the input field above, and click <strong>Save</strong>.</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <!-- Success Toast -->
+  <div id="toast" class="toast">
+    <svg id="toast-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message" class="toast-message">Settings saved successfully!</span>
+    <button id="toast-copy-btn" class="toast-action-btn" title="Copy Error" style="display: none;">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    </button>
+    <button id="toast-close-btn" class="toast-action-btn" title="Close">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <script type="module" src="src/options.js"></script>
+</body>
+</html>
